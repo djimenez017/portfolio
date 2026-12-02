@@ -1,18 +1,18 @@
-import ProjectsList from "@/assets/files/Projects";
+import { getProjects } from "@/lib/projects";
 import Card from "@/components/ui/Card";
+import Heading from "@/components/ui/Heading";
 
 export default function Projects() {
-  return (
-    <section className="w-full px-2 py-8">
-      <h2 className="text-2xl lg:text-5xl text-center font-bold text-orange font-blackhawk mb-10">
-        Projects
-      </h2>
+  const projects = getProjects();
 
-      <div className="flex flex-wrap justify-center gap-2 max-w-screen-xl mx-auto">
-        {ProjectsList.map((project) => (
-          <Card key={project.id} project={project} />
+  return (
+    <div className="w-full">
+      <Heading className="text-center">Projects</Heading>
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {projects.map((project) => (
+          <Card key={project.slug} project={project} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }

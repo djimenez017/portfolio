@@ -1,62 +1,53 @@
-// components/ui/Card.js
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
+import Tag from "@/components/ui/Tag";
+import TextLink from "@/components/ui/TextLink";
+
+const MAX_TAGS = 3;
 
 export default function Card({ project }) {
-  const { title, url, github, github2, tech, description, image, slug, id } =
-    project;
+  const { title, url, tech, description, image, slug } = project;
 
-  // Fallback protection
-  if (!slug) {
-    console.warn("❗ Missing slug for project:", project);
-    return null;
-  }
+  if (!slug) return null;
+
+  const visibleTags = tech.slice(0, MAX_TAGS);
+  const hiddenCount = tech.length - visibleTags.length;
 
   return (
-    <div className="shadow-lg max-w-sm dark:bg-gray-800 rounded-md overflow-hidden m-3">
-      {/* Project Image */}
-      <Image
-        src={image}
-        alt={title}
-        width={400}
-        height={225}
-        quality={100}
-        className="w-full h-56 object-cover hidden lg:block"
-      />
-
-      {/* Card Body */}
-      <div className="flex flex-col space-y-2 p-4">
-        <h5 className="text-white text-xl font-bold">{title}</h5>
-        <p className="text-gray-400 line-clamp-3">{description}</p>
-
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row gap-2 pt-2">
-          <Link
-            href={`/projects/${slug}`}
-            className="font-blackhawk border-2 px-6 py-3 border-orange text-orange text-center hover:bg-orange hover:text-white transition duration-300 ease-in-out lg:text-2xl"
-            aria-label={`View more about ${title}`}
-          >
-            View More
+    <article className="flex h-full flex-col overflow-hidden rounded-md bg-surface">
+      <Link href={`/projects/${slug}`} tabIndex={-1} aria-hidden="true">
+        <Image
+          src={image}
+          alt=""
+          width={400}
+          height={225}
+          className="aspect-video w-full object-cover"
+        />
+      </Link>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="text-lg font-semibold text-white">
+          <Link href={`/projects/${slug}`} className="hover:text-orange">
+            {title}
           </Link>
-
-          {url ? (
-            <Button
-              href={url}
-              target="_blank"
-              customClasses="w-full text-center"
-              ariaLabel={`Open live site for ${title}`}
-            >
-              Live Site
-            </Button>
-          ) : (
-            <span className="px-6 py-3 text-center text-gray-500 border border-gray-600 rounded  flex items-center justify-center">
-              Coming Soon
-            </span>
+        </h3>
+        <p className="mt-2 line-clamp-2 text-muted">{description}</p>
+        {visibleTags.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {visibleTags.map((item) => (
+              <Tag key={item}>{item}</Tag>
+            ))}
+            {hiddenCount > 0 && <Tag>+{hiddenCount}</Tag>}
+          </ul>
+        )}
+        <div className="mt-auto flex items-center gap-6 pt-6">
+          <TextLink href={`/projects/${slug}`}>View project</TextLink>
+          {url && (
+            <TextLink href={url} icon="external" external>
+              Live site
+            </TextLink>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

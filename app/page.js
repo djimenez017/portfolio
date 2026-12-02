@@ -2,46 +2,29 @@ import Landing from "@/components/sections/Landing";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
-import Blog from "@/components/sections/Blog";
+import Section from "@/components/ui/Section";
 
 export default function Home() {
   return (
-    <main className="mx-auto">
-      <section
-        className="max-w-screen-xl h-screen mx-auto flex items-center justify-center lg:w-5/6"
+    <main>
+      <Section
         id="Home"
-        style={{ position: "relative", top: "-80px" }}
+        className="lg:flex lg:min-h-[calc(100svh-6rem)] lg:items-center lg:!py-16"
       >
         <Landing />
-      </section>
+      </Section>
 
-      <section
-        className="max-w-screen-xl mx-auto h-screen flex items-center justify-center lg:w-5/6"
-        id="About"
-      >
+      <Section id="About">
         <About />
-      </section>
+      </Section>
 
-      <section
-        className="max-w-screen-xl mx-auto h-screen flex items-center justify-center lg:w-5/6"
-        id="Projects"
-      >
+      <Section id="Projects">
         <Projects />
-      </section>
+      </Section>
 
-      {/* <section
-        className="max-w-screen-xl mx-auto h-screen flex items-center justify-center lg:w-5/6"
-        id="Blog"
-      >
-        <Blog />
-      </section> */}
-
-      <section
-        className="max-w-screen-xl mx-auto h-screen flex items-center justify-center lg:w-5/6"
-        id="Contact"
-      >
+      <Section id="Contact">
         <Contact />
-      </section>
+      </Section>
     </main>
   );
 }

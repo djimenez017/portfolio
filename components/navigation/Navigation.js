@@ -9,7 +9,6 @@ import NavigationLink from "./NavigationLink";
 const links = [
   { href: "/#About", label: "About" },
   { href: "/#Projects", label: "Projects" },
-  //{ href: "/blog", label: "Blog" },
   { href: "/#Contact", label: "Contact" },
 ];
 
@@ -34,13 +33,12 @@ function Navigation() {
     >
       <div
         className={`
-          flex-1 max-w-[380px] sm:max-w-[1300px] mx-auto
-          px-6 py-4  rounded-xl
+          mx-auto mt-2.5 w-[calc(91.666667%+2rem)] max-w-[calc(1280px+2rem)] lg:w-[calc(83.333333%+2rem)]
+          px-4 py-4 rounded-xl
           transition-all duration-300
           flex items-center justify-between
           ${scrolling ? "bg-black/90" : "bg-transparent border-none"}
         `}
-        style={{ marginTop: "10px" }}
       >
         <nav className="flex justify-between items-center text-white font-blackhawk w-full">
           {/* Logo */}
@@ -75,16 +73,14 @@ function Navigation() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="absolute top-20 left-0 right-0 z-30 bg-black shadow-xl rounded-3xl font-blackhawk flex flex-col text-2xl text-right pr-10 py-5 px-10 mx-5 justify-between animate-fade-slide-in">
-          {links.map((link, idx) => (
+        <div className="absolute inset-x-0 top-20 z-30 mx-auto flex w-11/12 flex-col items-end gap-2 rounded-xl bg-black p-4 font-blackhawk text-2xl shadow-xl animate-fade-slide-in">
+          {links.map((link) => (
             <NavigationLink
               href={link.href}
               key={link.href}
               onClick={() => setMobileMenuOpen(false)}
               scrolled={true}
-              className={`my-2 transition-all duration-500 delay-[${
-                idx * 100
-              }ms] px-8`}
+              className="py-2"
             >
               {link.label}
             </NavigationLink>

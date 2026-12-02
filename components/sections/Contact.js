@@ -1,56 +1,54 @@
 import { AiOutlineMail, AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { RiTwitterXFill } from "react-icons/ri";
-import { SiHashnode } from "react-icons/si";
 import Button from "../ui/Button";
+import Heading from "../ui/Heading";
+
+const links = [
+  {
+    href: "mailto:djimenez017@gmail.com",
+    label: "Email Me",
+    icon: AiOutlineMail,
+  },
+  {
+    href: "https://twitter.com/Dann3rs",
+    label: "X",
+    icon: RiTwitterXFill,
+    external: true,
+  },
+  {
+    href: "https://github.com/djimenez017",
+    label: "GitHub",
+    icon: AiFillGithub,
+    external: true,
+  },
+  {
+    href: "https://www.linkedin.com/in/djimenez017/",
+    label: "LinkedIn",
+    icon: AiFillLinkedin,
+    external: true,
+  },
+];
 
 export default function Contact() {
   return (
-    <div className="flex flex-col items-center text-center w-10/12">
-      <h2 className="text-2xl lg:text-5xl font-bold py-6 text-orange font-blackhawk ">
-        Lets Connect
-      </h2>
-      <p className="text-lg lg:text-xl">
+    <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+      <Heading>Let&apos;s Connect</Heading>
+      <p className="mt-8 text-base leading-relaxed lg:text-lg">
         Whether you want to talk about JavaScript, web performance,
-        infrastructure, or even movies. Im always open to connecting.
+        infrastructure, or even movies. I&apos;m always open to connecting.
       </p>
-      <br />
-      <br />
-      <div className="flex flex-col md:flex-row md:space-x-4">
-        <Button
-          href={"mailto:djimenez017@gmail.com"}
-          flexDirection="row"
-          text="Email Me"
-          customClasses="mb-4 w-52"
-        >
-          <AiOutlineMail />
-        </Button>
-        <Button
-          href={"https://twitter.com/Dann3rs"}
-          target={"_blank"}
-          flexDirection="row"
-          text="X"
-          customClasses="mb-4 w-52"
-        >
-          <RiTwitterXFill />
-        </Button>
-        <Button
-          href={"https://github.com/djimenez017"}
-          target={"_blank"}
-          flexDirection="row"
-          text="GitHub"
-          customClasses="mb-4 w-52"
-        >
-          <AiFillGithub />
-        </Button>
-        <Button
-          href={"https://www.linkedin.com/in/djimenez017/"}
-          target={"_blank"}
-          flexDirection="row"
-          text="LinkedIn"
-          customClasses="mb-4 w-52"
-        >
-          <AiFillLinkedin />
-        </Button>
+      <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center">
+        {links.map(({ href, label, icon: Icon, external }) => (
+          <Button
+            key={label}
+            href={href}
+            target={external ? "_blank" : undefined}
+            className="w-52"
+          >
+            <Icon aria-hidden="true" />
+            {label}
+          </Button>
+        ))}
       </div>
     </div>
   );

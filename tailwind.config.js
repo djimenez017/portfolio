@@ -3,15 +3,19 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/**/*.{js,ts,jsx,tsx,mdx}", // if using /src
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     colors: {
+      transparent: "transparent",
+      current: "currentColor",
       black: "#000000",
       grey: "#1d1d1d",
       lightGrey: "#52575A",
       white: "#f4f4f4",
       orange: "#ed6f07",
+      muted: "#b9b9b9",
+      surface: "#2a2a2a",
     },
     screens: {
       sm: "640px",
@@ -21,10 +25,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        // Default sans using CSS variable (like Poppins via @next/font or Google Fonts)
-        sans: ["var(--font-poppin)", "sans-serif"],
-
-        // Custom fonts
+        sans: ["var(--font-source-sans)", "sans-serif"],
         blackhawk: ['"Blackhawk"', "sans-serif"],
       },
     },

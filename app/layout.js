@@ -1,14 +1,14 @@
 import "./globals.css";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/sections/Footer";
-import { Poppins } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
-const poppins = Poppins({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-poppin",
-  weight: "300",
+  variable: "--font-source-sans",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata = {
@@ -27,11 +27,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`scroll-smooth font-sans ${poppins.variable}`}>
+    <html lang="en" className={`scroll-smooth font-sans ${sourceSans.variable}`}>
       <body>
-        {" "}
         <Navigation />
-        {children} <Analytics />
+        {children}
+        <Analytics />
         <Footer />
       </body>
     </html>

@@ -4,7 +4,8 @@
 
 @font-face {
   font-family: "Blackhawk";
-  src: url("/Fonts/3d0e9b2d-4de0-4c48-a786-9fce71536001.woff") format("woff2");
+  src: url("/Fonts/4ced8776-2ebb-4c9a-9bae-1af0da9ca831.woff2") format("woff2"),
+    url("/Fonts/3d0e9b2d-4de0-4c48-a786-9fce71536001.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
