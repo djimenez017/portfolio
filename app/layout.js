@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navigation from "@/components/navigation/Navigation";
 import Footer from "@/components/sections/Footer";
+import SprayCanvas from "@/components/ui/SprayCanvas";
 import { Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`scroll-smooth font-sans ${sourceSans.variable}`}>
       <body>
+        <SprayCanvas />
         <Navigation />
         {children}
         <Analytics />
