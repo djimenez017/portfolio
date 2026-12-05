@@ -10,11 +10,15 @@ export default function Landing() {
           Daniel Jimenez
         </h1>
         <p className="max-w-xl text-lg text-white lg:text-2xl">
-          Web Developer with a background in IT infrastructure and a passion
-          for building modern, efficient, user-focused web apps.
+          Web Developer & Systems Administrator
+        </p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted lg:text-lg">
+          I build web apps and manage the systems they depend on. I bring both
+          perspectives to my work, from building the interface to deploying the
+          app and keeping it running.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Button href="/#Contact">Contact</Button>
+          <Button href="/#Projects">View Projects</Button>
           <Button href="/DanielJimenez.pdf" target="_blank" download>
             My Resume
           </Button>

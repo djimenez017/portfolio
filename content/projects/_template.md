@@ -32,19 +32,17 @@ tech:
   - Next.js
 ---
 
-A short description of the project. This opening paragraph sits under the screenshot.
+One opening paragraph. It sits under the screenshot. Keep it to one paragraph.
 
 ## What it does
 
-Describe what someone can do with it.
-
-- First thing it does
-- Second thing it does
+- First thing it does, written as a sentence.
+- Second thing it does, written as a sentence.
 
 ## How it's built
 
-Describe the stack and any decisions worth calling out. Use `backticks` for code, and [a link](https://example.com) where it helps.
+Two paragraphs on the stack and the main decisions. Write product names in plain text, the same way as the other projects.
 
-### A smaller heading
+### One detail
 
-Optional. Use this for a detail that deserves its own section, such as the API or deployment.
+Optional. Use a single smaller heading for one part that deserves it, such as the API or deployment. Do not add a third top-level section.

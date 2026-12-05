@@ -14,15 +14,24 @@ export default function Home() {
         <Landing />
       </Section>
 
-      <Section id="About">
+      <Section
+        id="About"
+        className="lg:flex lg:min-h-[100svh] lg:items-center lg:[&>*]:w-full"
+      >
         <About />
       </Section>
 
-      <Section id="Projects">
+      <Section
+        id="Projects"
+        className="lg:flex lg:min-h-[100svh] lg:flex-col lg:[&>*]:my-auto lg:[&>*]:w-full"
+      >
         <Projects />
       </Section>
 
-      <Section id="Contact">
+      <Section
+        id="Contact"
+        className="lg:flex lg:min-h-[100svh] lg:items-center lg:[&>*]:w-full"
+      >
         <Contact />
       </Section>
     </main>

@@ -7,7 +7,7 @@ export default function Button({
   download = false,
   className = "",
 }) {
-  const classes = `inline-flex items-center justify-center gap-2 border-2 border-orange px-6 py-3 text-center font-sans text-sm font-semibold uppercase tracking-wide text-orange transition duration-300 ease-in-out hover:bg-orange hover:text-white ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 border-2 border-orange px-6 py-3 text-center font-sans text-sm font-semibold uppercase tracking-wide text-orange transition duration-300 ease-in-out hover:bg-orange hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${className}`;
 
   if (!href) {
     return (

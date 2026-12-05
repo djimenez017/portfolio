@@ -1,18 +1,17 @@
 import { AiOutlineMail, AiFillGithub, AiFillLinkedin } from "react-icons/ai";
-import { RiTwitterXFill } from "react-icons/ri";
 import Button from "../ui/Button";
 import Heading from "../ui/Heading";
 
 const links = [
   {
-    href: "mailto:djimenez017@gmail.com",
+    href: "mailto:daniel@jimenez.tech",
     label: "Email Me",
     icon: AiOutlineMail,
   },
   {
-    href: "https://twitter.com/Dann3rs",
-    label: "X",
-    icon: RiTwitterXFill,
+    href: "https://www.linkedin.com/in/djimenez017/",
+    label: "LinkedIn",
+    icon: AiFillLinkedin,
     external: true,
   },
   {
@@ -21,21 +20,17 @@ const links = [
     icon: AiFillGithub,
     external: true,
   },
-  {
-    href: "https://www.linkedin.com/in/djimenez017/",
-    label: "LinkedIn",
-    icon: AiFillLinkedin,
-    external: true,
-  },
 ];
 
 export default function Contact() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
       <Heading>Let&apos;s Connect</Heading>
-      <p className="mt-8 text-base leading-relaxed lg:text-lg">
-        Whether you want to talk about JavaScript, web performance,
-        infrastructure, or even movies. I&apos;m always open to connecting.
+      <p className="mt-8 max-w-2xl text-base leading-relaxed lg:text-lg">
+        Have a role in mind, a project you&apos;d like to discuss, or a
+        question about something I&apos;ve built? I&apos;m open to
+        conversations about web development, systems administration, and
+        projects that bring the two together.
       </p>
       <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center">
         {links.map(({ href, label, icon: Icon, external }) => (

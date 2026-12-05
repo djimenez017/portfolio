@@ -12,7 +12,8 @@ export const metadata = {
 const education = [
   {
     title: "California State University, Northridge",
-    subtitle: "Bachelor of Science, Computer Information Technology",
+    subtitle:
+      "Bachelor of Science, Computer Information Technology, Minor in Graphic Design",
     dates: "May 2012 - May 2018",
   },
   {
@@ -30,22 +31,32 @@ export default function page() {
           <Heading as="h1">About</Heading>
           <div className="mt-8 space-y-4 text-base leading-relaxed lg:text-lg">
             <p>
-              I&apos;m Daniel Jimenez, a web developer with a background in IT
-              systems, front-end development, and automation. I earned a
-              Bachelor of Science in Computer Information Technology with a
-              Minor in Graphic Design from California State University,
-              Northridge. My passion for development began in my senior year
-              during a web development course, where I discovered the joy of
-              turning ideas into interactive, user-focused applications.
+              I&apos;m Daniel Jimenez, a web developer and systems
+              administrator. I&apos;ve built software for recruiting and
+              employee training, and I manage the infrastructure, identity, and
+              backup systems people rely on at work.
             </p>
             <p>
-              After graduating, I started my career in IT support at Exact
-              Staff. While my initial role was in Helpdesk, my knowledge of HTML
-              and JavaScript quickly opened doors to collaborate with the
-              company&apos;s Web Developer. I contributed to front-end projects
-              and was eventually promoted to a dedicated Web Developer position
-              — where I worked with technologies like React, TypeScript, and
-              GraphQL to build tools that improved onboarding and operations.
+              I started in IT support at Exact Staff, helping employees with
+              day-to-day technology issues. I moved into web development and
+              worked on a Next.js job board and an employee training portal
+              built with React, TypeScript, and GraphQL. Working in support
+              taught me to pay attention to where people get stuck, a habit I
+              carried into building tools for recruiters and employees.
+            </p>
+            <p>
+              Today, I&apos;m a System Administrator II at MedPOINT Management.
+              I manage VMware infrastructure, administer Microsoft 365 and
+              Microsoft Entra ID, and support backup and recovery with Veeam. I
+              also work on endpoint management, access policies, and audit
+              readiness in a healthcare environment.{" "}
+            </p>
+            <p>
+              Both disciplines come together in projects like SitePointer. I
+              built the site with Next.js, integrated Ghost so new articles
+              could be published independently of code changes, and deployed it
+              using Coolify. On that project, how the site would be published
+              and maintained was part of how I designed it from the start.
             </p>
           </div>
 

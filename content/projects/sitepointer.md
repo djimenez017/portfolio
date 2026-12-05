@@ -17,70 +17,23 @@ tech:
   - Coolify
 ---
 
-SitePointer is a modern, responsive website developed for an IT services business specializing in managed IT, cybersecurity, cloud solutions, and infrastructure management. The project combines a clean, professional interface with performance-focused development, search engine optimization, and a self-hosted deployment environment.
+SitePointer is a website for an IT services business that covers managed IT, cybersecurity, cloud solutions, and infrastructure. It is built to stay fast, searchable, and easy to publish on self-hosted infrastructure.
 
 ## What it does
 
-The website provides a central platform for businesses to explore IT services, learn about technology solutions, and connect with SitePointer.
-
-- **Service Pages:** Dedicated pages highlighting managed IT services, cybersecurity, infrastructure management, cloud solutions, and compliance readiness.
-- **Dynamic Blog:** Integration with Ghost CMS to retrieve and display technology articles through an API.
-- **Search Engine Optimization:** Structured metadata, descriptive URLs, and location-focused content designed to improve search visibility.
-- **Responsive Design:** A mobile-friendly interface that adapts to desktop, tablet, and smartphone screens.
-- **Contact and Lead Generation:** Contact forms that allow prospective customers to inquire about services.
-- **Content Automation:** Automated workflows using n8n to support recurring blog content creation and publishing.
+- Explains managed IT, cybersecurity, infrastructure, cloud, and compliance services on their own pages.
+- Publishes a blog from Ghost, so a new article goes live without a code change.
+- Sets a title, description, and descriptive URL on each page, including location-focused service pages.
+- Adapts the layout for desktop, tablet, and phone.
+- Collects inquiries through contact forms.
+- Prepares blog drafts with n8n, including metadata, excerpts, tags, and formatting.
 
 ## How it's built
 
-### Frontend Development
+The site is Next.js, React, TypeScript, and Tailwind CSS. Next.js renders pages on the server and can generate them ahead of time, which keeps them fast and easier to find in search. Tailwind keeps the layout consistent across screen sizes.
 
-The website was developed using **Next.js, React, TypeScript, and Tailwind CSS**, providing a component-based architecture that supports reusable UI elements and consistent styling.
+Posts live in Ghost and come in through the Content API, so publishing stays separate from the Next.js code. The site and Ghost run in Docker on Coolify, which handles configuration, HTTPS, domains, and deploys.
 
-Next.js enables server-rendered and statically generated content, helping improve page performance and search engine accessibility.
+### Search and publishing
 
-Tailwind CSS provides a responsive design system that keeps the interface consistent across different devices.
-
-### Headless Content Management
-
-Rather than maintaining blog content directly within the Next.js application, SitePointer uses **Ghost CMS as a headless content management system**.
-
-Blog articles are retrieved through the Ghost Content API and displayed using custom React components. This separates content management from frontend development, allowing articles to be published without modifying the website's source code.
-
-### Self-Hosted Infrastructure and Deployment
-
-SitePointer is deployed using **Coolify**, a self-hosted platform for managing applications and services.
-
-The deployment environment uses Docker containers and supports application configuration, HTTPS, domain management, and deployment workflows.
-
-This approach provides greater control over application hosting while allowing the website and supporting services to be managed independently.
-
-### SEO and Performance
-
-Search engine visibility was an important consideration throughout development.
-
-The website incorporates:
-
-- Page-specific titles and meta descriptions
-- Semantic HTML and structured page hierarchy
-- Search-friendly URLs
-- Location-specific service content
-- Responsive layouts and optimized assets
-- Blog content targeting relevant technology topics
-
-These features help improve content discoverability while maintaining a fast, accessible browsing experience.
-
-### Blog Automation
-
-To simplify ongoing content management, I integrated **n8n** with Ghost CMS to support automated blog publishing workflows.
-
-The automation helps generate structured article content, including SEO metadata, excerpts, tags, and article formatting.
-
-This reduces repetitive administrative work while keeping the website updated with relevant technology content.
-
-## What I learned
-
-Developing SitePointer allowed me to combine frontend development with infrastructure administration and deployment automation.
-
-The project strengthened my experience with headless CMS integrations, API-driven content, technical SEO, Docker-based hosting, and managing production applications on self-hosted infrastructure.
-
-It also provided an opportunity to build and maintain a complete web platform, from initial development and design to deployment and ongoing operations.
+Each page uses semantic HTML, its own title and description, and a search-friendly URL. Images stay light so the pages load quickly. n8n drafts the blog posts in Ghost, which cuts the repetitive work of keeping the site current. The same project covers the interface and the hosting, from the headless content setup to the production deploy.

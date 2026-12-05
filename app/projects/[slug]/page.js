@@ -45,20 +45,7 @@ export default function ProjectPage({ params }) {
               <Tag key={tech}>{tech}</Tag>
             ))}
           </ul>
-          <Image
-            src={project.image}
-            alt={project.title}
-            width={960}
-            height={540}
-            className="mt-8 aspect-video w-full rounded-md object-cover"
-            priority
-          />
-          {project.body && (
-            <div className="mt-8">
-              <Markdown>{project.body}</Markdown>
-            </div>
-          )}
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             {project.url && (
               <Button href={project.url} target="_blank">
                 Live Site
@@ -75,6 +62,19 @@ export default function ProjectPage({ params }) {
               </Button>
             )}
           </div>
+          <Image
+            src={project.image}
+            alt={project.title}
+            width={960}
+            height={540}
+            className="mt-8 aspect-video w-full rounded-md object-cover"
+            priority
+          />
+          {project.body && (
+            <div className="mt-8">
+              <Markdown>{project.body}</Markdown>
+            </div>
+          )}
         </div>
       </Section>
     </main>
