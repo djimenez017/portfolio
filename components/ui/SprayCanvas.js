@@ -21,7 +21,7 @@ function makeBurst(seed) {
   const cy = 500;
   const radius = 380;
   const dots = [];
-  const count = 260;
+  const count = 340;
 
   for (let i = 0; i < count; i++) {
     const theta = rand() * Math.PI * 2;
@@ -77,23 +77,33 @@ function makeBurst(seed) {
 const marks = [
   {
     className:
-      "absolute -left-[4%] -top-[6%] h-[28vw] w-[28vw] max-h-[360px] max-w-[360px]",
+      "absolute -left-[5%] -top-[8%] h-[34vw] w-[34vw] max-h-[440px] max-w-[440px]",
     dots: makeBurst(11),
   },
   {
     className:
-      "absolute -right-[5%] top-[4%] h-[22vw] w-[22vw] max-h-[280px] max-w-[280px]",
+      "absolute -right-[6%] top-[2%] h-[26vw] w-[26vw] max-h-[340px] max-w-[340px]",
     dots: makeBurst(29),
   },
   {
     className:
-      "absolute -bottom-[6%] -left-[3%] h-[26vw] w-[26vw] max-h-[320px] max-w-[320px]",
+      "absolute -bottom-[8%] -left-[4%] h-[32vw] w-[32vw] max-h-[400px] max-w-[400px]",
     dots: makeBurst(47),
   },
   {
     className:
-      "absolute -right-[3%] bottom-[6%] h-[20vw] w-[20vw] max-h-[250px] max-w-[250px]",
+      "absolute -right-[4%] bottom-[4%] h-[24vw] w-[24vw] max-h-[300px] max-w-[300px]",
     dots: makeBurst(83),
+  },
+  {
+    className:
+      "absolute -left-[7%] top-[38%] h-[18vw] w-[18vw] max-h-[220px] max-w-[220px]",
+    dots: makeBurst(101),
+  },
+  {
+    className:
+      "absolute -right-[6%] top-[46%] h-[16vw] w-[16vw] max-h-[200px] max-w-[200px]",
+    dots: makeBurst(127),
   },
 ];
 
@@ -101,7 +111,7 @@ export default function SprayCanvas() {
   return (
     <div
       aria-hidden="true"
-      className="spray-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-80"
+      className="spray-canvas pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
       {marks.map((mark) => (
         <svg
